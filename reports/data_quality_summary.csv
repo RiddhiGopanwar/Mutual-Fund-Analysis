@@ -9,3 +9,4 @@ file_name,rows,columns,missing_values,duplicate_rows
 08_investor_transactions.csv,32778,13,0,0
 09_portfolio_holdings.csv,322,8,0,0
 10_benchmark_indices.csv,8050,3,0,0
+live_nav_all_funds.csv,20619,4,0,0

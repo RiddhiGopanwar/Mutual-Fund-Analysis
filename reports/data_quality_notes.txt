@@ -1,0 +1,30 @@
+DATA QUALITY OBSERVATIONS
+========================
+
+Dataset: 04_monthly_sip_inflows.csv
+
+Total Rows: 48
+Total Columns: 6
+Missing Values: 12
+Duplicate Rows: 0Select-String -Path .\data_ingestion.py -Pattern "fund_house|category|sub_category|risk_grade|unique"
+
+Observation:
+The dataset contains 12 missing values in the yoy_growth_pct column, corresponding to January–December 2022.
+
+All other columns contain complete data.
+
+Action Taken:
+The missing values have been retained as NaN instead of being replaced with zero because the actual year-on-year growth figures are unavailable. This avoids misleading calculations and preserves the original data.
+
+Conclusion:
+The dataset is usable for analysis, with the missing YoY growth values documented as a data quality limitation.
+
+
+AMFI SCHEME CODE OBSERVATION
+============================
+
+AMFI scheme codes are unique numeric identifiers assigned to mutual fund schemes. They are used to identify schemes when retrieving NAV data through sources such as MFAPI.
+
+The fund master contains 40 unique scheme codes, and all 40 codes were successfully matched with NAV history records.
+
+No missing or extra scheme codes were found during validation.

@@ -71,3 +71,36 @@ if quality_summary:
     print(report.to_string(index=False))
 
     print("\nReport saved to: reports/data_quality_summary.csv")
+
+
+# ============================================================
+# FUND MASTER EXPLORATION
+# ============================================================
+
+import pandas as pd
+
+fund_master = pd.read_csv("data/raw/01_fund_master.csv")
+
+print("\n" + "=" * 60)
+print("FUND MASTER EXPLORATION")
+print("=" * 60)
+
+print("\n1. UNIQUE FUND HOUSES:")
+print(fund_master["fund_house"].dropna().unique())
+
+print("\n2. UNIQUE FUND CATEGORIES:")
+print(fund_master["category"].dropna().unique())
+
+print("\n3. UNIQUE SUB-CATEGORIES:")
+print(fund_master["sub_category"].dropna().unique())
+
+print("\n4. UNIQUE RISK GRADES:")
+print(fund_master["risk_category"].dropna().unique())
+
+print("\n5. TOTAL UNIQUE VALUES:")
+print("Fund houses:", fund_master["fund_house"].nunique())
+print("Categories:", fund_master["category"].nunique())
+print("Sub-categories:", fund_master["sub_category"].nunique())
+print("Risk grades:", fund_master["risk_category"].nunique())
+
+print("\nFUND MASTER EXPLORATION COMPLETED")
