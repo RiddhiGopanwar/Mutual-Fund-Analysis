@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -8,3 +8,10 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
+
+# Temporary files
+~$*
+*.tmp
+
+# Nested duplicate repository
+/Mutual-Fund-Analysis/

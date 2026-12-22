@@ -1,13 +1,13 @@
-﻿import sqlite3
+import sqlite3
 from pathlib import Path
 
 import pandas as pd
 from sqlalchemy import create_engine, event
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
-DB_PATH = BASE_DIR / "bluestock_mf.db"
-SCHEMA_PATH = BASE_DIR / "schema.sql"
+DB_PATH = BASE_DIR / "data" / "db" / "bluestock_mf.db"
+SCHEMA_PATH = BASE_DIR / "sql" / "schema.sql"
 
 # Connect using SQLAlchemy
 engine = create_engine(f"sqlite:///{DB_PATH}")
@@ -56,6 +56,20 @@ with engine.begin() as connection:
         table_name = f"stg_{name}"
         df.to_sql(table_name, connection, if_exists="replace", index=False)
         print(f"Staging table created: {table_name} ({len(df):,} rows)")
+
+# Clear existing star-schema records in foreign-key-safe order.
+# Staging tables are preserved.
+with engine.begin() as connection:
+    for table in [
+        "fact_aum",
+        "fact_performance",
+        "fact_transactions",
+        "fact_nav",
+        "dim_date",
+        "dim_fund",
+    ]:
+        connection.exec_driver_sql(f"DELETE FROM {table}")
+        print(f"Cleared existing records: {table}")
 
 # Populate fund dimension
 fund = data["fund_master"].copy()
@@ -169,3 +183,5 @@ with engine.connect() as connection:
 
 print("\nDATABASE LOADING COMPLETED.")
 print(f"Database location: {DB_PATH}")
+
+

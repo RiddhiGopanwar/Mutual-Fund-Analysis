@@ -1,8 +1,8 @@
-﻿import sqlite3
+import sqlite3
 from pathlib import Path
 
-db_path = Path("bluestock_mf.db")
-sql_path = Path("queries.sql")
+db_path = Path("data/db/bluestock_mf.db")
+sql_path = Path("sql/queries.sql")
 
 if not db_path.exists():
     raise FileNotFoundError("Database file not found.")
@@ -53,3 +53,4 @@ finally:
     connection.close()
 
 print("ALL SQL QUERIES EXECUTED.")
+

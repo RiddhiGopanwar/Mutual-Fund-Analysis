@@ -1,4 +1,4 @@
-ï»¿from pathlib import Path
+from pathlib import Path
 
 import nbformat as nbf
 
@@ -7,7 +7,7 @@ nb = nbf.v4.new_notebook()
 nb["cells"] = [
     nbf.v4.new_markdown_cell("""# Mutual Fund Performance Analytics
 
-## Day 3 â€” Performance Analytics
+## Day 3 — Performance Analytics
 
 This notebook evaluates the performance and risk of 40 mutual fund schemes using NAV history and benchmark index data.
 
@@ -17,7 +17,7 @@ This notebook evaluates the performance and risk of 40 mutual fund schemes using
 3. Calculate Sharpe and Sortino ratios.
 4. Estimate Alpha and Beta against NIFTY 100.
 5. Calculate maximum drawdown.
-6. Build a composite fund scorecard (0â€“100).
+6. Build a composite fund scorecard (0–100).
 7. Compare the top five funds against NIFTY 50 and NIFTY 100.
 
 ### Data limitation
@@ -97,7 +97,7 @@ print("Infinite returns:", np.isinf(daily_returns["daily_return"]).sum())
 print("Schemes:", daily_returns["amfi_code"].nunique())
 """),
 
-    nbf.v4.new_markdown_cell("""## 3. CAGR â€” 1 Year, 3 Years and 5 Years
+    nbf.v4.new_markdown_cell("""## 3. CAGR — 1 Year, 3 Years and 5 Years
 
 CAGR is calculated using:
 
@@ -203,7 +203,7 @@ print("Top funds by Sortino Ratio:")
 display(ratios_df.sort_values("sortino_ratio", ascending=False).head(10))
 """),
 
-    nbf.v4.new_markdown_cell("""## 5. Alpha and Beta â€” NIFTY 100
+    nbf.v4.new_markdown_cell("""## 5. Alpha and Beta — NIFTY 100
 
 Fund returns are regressed against NIFTY 100 daily returns using ordinary least squares.
 
@@ -414,7 +414,7 @@ display(scorecard.head(10))
 print("Scorecard saved to:", REPORT_DIR / "fund_scorecard.csv")
 """),
 
-    nbf.v4.new_markdown_cell("""## 8. Benchmark Comparison â€” Top Five Funds
+    nbf.v4.new_markdown_cell("""## 8. Benchmark Comparison — Top Five Funds
 
 The five highest-scoring funds are compared with NIFTY 50 and NIFTY 100 over the latest three-year period.
 
@@ -453,7 +453,7 @@ for index_name in ["NIFTY50", "NIFTY100"]:
         )
         plt.plot(index_data["date"], normalized, label=index_name)
 
-plt.title("Top 5 Mutual Funds vs NIFTY 50 and NIFTY 100 â€” 3 Years")
+plt.title("Top 5 Mutual Funds vs NIFTY 50 and NIFTY 100 — 3 Years")
 plt.xlabel("Date")
 plt.ylabel("Normalized Value (Base = 100)")
 plt.legend(loc="best", fontsize=8)
@@ -513,8 +513,9 @@ nb["metadata"] = {
     }
 }
 
-output_path = Path("Performance_Analytics.ipynb")
+output_path = Path("notebooks/Performance_Analytics.ipynb")
 nbf.write(nb, output_path)
 
 print("Notebook created successfully:", output_path.resolve())
 print("Total notebook cells:", len(nb["cells"]))
+

@@ -1,10 +1,10 @@
-﻿from pathlib import Path
+from pathlib import Path
 import pandas as pd
 import sqlite3
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parent.parent
 PROCESSED = BASE / "data" / "processed"
-DB = BASE / "bluestock_mf.db"
+DB = BASE / "data" / "db" / "bluestock_mf.db"
 
 definitions = {
     "amfi_code": "Unique AMFI identifier for a mutual fund scheme.",
@@ -52,7 +52,7 @@ type_map = {
 files = sorted(PROCESSED.glob("*_cleaned.csv"))
 
 lines = [
-    "# Bluestock Mutual Fund Analysis – Data Dictionary",
+    "# Bluestock Mutual Fund Analysis � Data Dictionary",
     "",
     "## 1. Project Overview",
     "",
@@ -107,12 +107,12 @@ lines.extend([
     "",
     "## 5. Key Relationships",
     "",
-    "- `dim_fund.amfi_code` → `fact_nav.amfi_code`",
-    "- `dim_date.date_key` → `fact_nav.date_key`",
-    "- `dim_fund.amfi_code` → `fact_transactions.amfi_code`",
-    "- `dim_date.date_key` → `fact_transactions.date_key`",
-    "- `dim_fund.amfi_code` → `fact_performance.amfi_code`",
-    "- `dim_date.date_key` → `fact_aum.date_key`",
+    "- `dim_fund.amfi_code` ? `fact_nav.amfi_code`",
+    "- `dim_date.date_key` ? `fact_nav.date_key`",
+    "- `dim_fund.amfi_code` ? `fact_transactions.amfi_code`",
+    "- `dim_date.date_key` ? `fact_transactions.date_key`",
+    "- `dim_fund.amfi_code` ? `fact_performance.amfi_code`",
+    "- `dim_date.date_key` ? `fact_aum.date_key`",
     "",
     "## 6. Data Quality Notes",
     "",
@@ -120,14 +120,14 @@ lines.extend([
     "- Duplicate records are removed during cleaning.",
     "- Transaction amounts must be greater than zero.",
     "- Transaction types are standardized to SIP, Lumpsum, and Redemption.",
-    "- Scheme expense ratios are validated against the 0.1%–2.5% range.",
+    "- Scheme expense ratios are validated against the 0.1%�2.5% range.",
     "- Potential return anomalies are flagged rather than silently deleted.",
     "- Missing 2022 SIP year-over-year growth values are preserved as NULL.",
     "- Negative category net inflows are preserved because they represent valid outflows.",
     "",
     "## 7. Database File",
     "",
-    "`bluestock_mf.db` – SQLite database containing the staging tables and star schema.",
+    "`bluestock_mf.db` � SQLite database containing the staging tables and star schema.",
     "",
     "## 8. SQL Analysis",
     "",
@@ -149,3 +149,5 @@ with sqlite3.connect(DB) as connection:
 
 print(f"Database tables detected: {len(tables)}")
 print(tables.to_string(index=False))
+
+

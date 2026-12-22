@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import pandas as pd
 import nbformat as nbf
 
@@ -51,12 +51,12 @@ folio_growth = last_folio["total_folios_crore"] / first_folio["total_folios_cror
 top_sector = holdings.groupby("sector")["weight_pct"].sum().idxmax()
 
 findings = [
-    f"SBI's latest recorded AUM is ₹{sbi_value:.2f} lakh crore; see Chart 2 for the fund-house comparison.",
-    f"Monthly SIP inflows peaked at ₹{sip_peak['sip_inflow_crore']:,.0f} crore in {sip_peak['month']:%b %Y}; see Chart 3.",
-    f"{top_category} recorded the highest cumulative net inflow in the supplied category dataset (₹{top_category_value:,.0f} crore); see Charts 4 and 15.",
+    f"SBI's latest recorded AUM is ?{sbi_value:.2f} lakh crore; see Chart 2 for the fund-house comparison.",
+    f"Monthly SIP inflows peaked at ?{sip_peak['sip_inflow_crore']:,.0f} crore in {sip_peak['month']:%b %Y}; see Chart 3.",
+    f"{top_category} recorded the highest cumulative net inflow in the supplied category dataset (?{top_category_value:,.0f} crore); see Charts 4 and 15.",
     f"The largest investor age group by distinct investor count is {top_age}; see Chart 5.",
     f"The gender group with the highest distinct investor count is {top_gender}; see Chart 7.",
-    f"{top_state} has the highest aggregate SIP transaction amount (₹{top_state_value:,.0f}); see Chart 8.",
+    f"{top_state} has the highest aggregate SIP transaction amount (?{top_state_value:,.0f}); see Chart 8.",
     f"{top_tier} accounts for the larger aggregate SIP transaction amount in this dataset; see Chart 9.",
     f"Total folios increased from {first_folio['total_folios_crore']:.2f} crore to {last_folio['total_folios_crore']:.2f} crore, a rise of {folio_growth:.1%}; see Chart 10.",
     f"{top_sector} has the largest summed holding-weight contribution in the supplied portfolio holdings; see Chart 12.",
@@ -124,11 +124,11 @@ print("NAV date range:", nav["date"].min(), "to", nav["date"].max())
 print("NAV schemes:", nav["amfi_code"].nunique())
 print("SIP data range:", sip["month"].min(), "to", sip["month"].max())
 
-# CHART 1: Daily NAV of all schemes — interactive Plotly
+# CHART 1: Daily NAV of all schemes � interactive Plotly
 nav_plot = nav.sort_values("date")
 fig = px.line(nav_plot, x="date", y="nav", color=label_col,
-              title="Daily NAV Trends — All Available Schemes",
-              labels={"nav": "NAV (₹)", "date": "Date"})
+              title="Daily NAV Trends � All Available Schemes",
+              labels={"nav": "NAV (?)", "date": "Date"})
 fig.add_vrect(x0="2023-01-01", x1="2023-12-31",
               fillcolor="green", opacity=0.08, line_width=0,
               annotation_text="2023 period")
@@ -142,9 +142,9 @@ for name, group in nav_plot.groupby(label_col):
     plt.plot(group["date"], group["nav"], linewidth=0.65, alpha=0.65)
 plt.axvspan(pd.Timestamp("2023-01-01"), pd.Timestamp("2023-12-31"), alpha=0.10, color="green")
 plt.axvspan(pd.Timestamp("2024-01-01"), pd.Timestamp("2024-12-31"), alpha=0.08, color="red")
-plt.title("Daily NAV Trends — All Schemes (raw NAV values)")
+plt.title("Daily NAV Trends � All Schemes (raw NAV values)")
 plt.xlabel("Date")
-plt.ylabel("NAV (₹)")
+plt.ylabel("NAV (?)")
 save("01_nav_trends_all_schemes.png")
 
 # CHART 2: Annual year-end AUM grouped by fund house
@@ -159,28 +159,28 @@ plt.figure(figsize=(15, 7))
 sns.barplot(data=aum_top, x="fund_house", y="aum_lakh_crore", hue="year")
 plt.title("Year-end AUM by Fund House (Top 10 in latest year)")
 plt.xlabel("Fund House")
-plt.ylabel("AUM (₹ lakh crore)")
+plt.ylabel("AUM (? lakh crore)")
 plt.xticks(rotation=45, ha="right")
 save("02_aum_grouped_by_fund_house.png")
 
-# CHART 3: Monthly SIP trend — interactive Plotly and PNG
+# CHART 3: Monthly SIP trend � interactive Plotly and PNG
 fig = px.line(sip.sort_values("month"), x="month", y="sip_inflow_crore",
-              markers=True, title="Monthly SIP Inflows (2022–2025)")
+              markers=True, title="Monthly SIP Inflows (2022�2025)")
 peak = sip.loc[sip["sip_inflow_crore"].idxmax()]
 fig.add_annotation(x=peak["month"], y=peak["sip_inflow_crore"],
-                   text=f"Peak ₹{peak['sip_inflow_crore']:,.0f} Cr",
+                   text=f"Peak ?{peak['sip_inflow_crore']:,.0f} Cr",
                    showarrow=True, arrowhead=2)
 fig.show()
 
 plt.figure(figsize=(14, 6))
 plt.plot(sip["month"], sip["sip_inflow_crore"], marker="o")
 plt.scatter([peak["month"]], [peak["sip_inflow_crore"]], s=90)
-plt.annotate(f"Peak: ₹{peak['sip_inflow_crore']:,.0f} Cr",
+plt.annotate(f"Peak: ?{peak['sip_inflow_crore']:,.0f} Cr",
              (peak["month"], peak["sip_inflow_crore"]),
              xytext=(10, 15), textcoords="offset points")
 plt.title("Monthly SIP Inflows")
 plt.xlabel("Month")
-plt.ylabel("SIP inflow (₹ crore)")
+plt.ylabel("SIP inflow (? crore)")
 save("03_monthly_sip_inflows.png")
 
 # CHART 4: Category inflow heatmap by calendar month
@@ -211,7 +211,7 @@ sns.boxplot(data=sip_tx, x="age_group", y="amount_inr",
 plt.yscale("log")
 plt.title("SIP Transaction Amount by Age Group (log scale)")
 plt.xlabel("Age Group")
-plt.ylabel("SIP amount (₹, log scale)")
+plt.ylabel("SIP amount (?, log scale)")
 save("06_sip_amount_by_age_boxplot.png")
 
 # CHART 7: Gender split by distinct investor
@@ -227,7 +227,7 @@ state_amount = sip_tx.groupby("state")["amount_inr"].sum().sort_values()
 plt.figure(figsize=(11, 8))
 state_amount.plot(kind="barh")
 plt.title("Aggregate SIP Transaction Amount by State")
-plt.xlabel("SIP amount (₹)")
+plt.xlabel("SIP amount (?)")
 plt.ylabel("State")
 save("08_sip_amount_by_state.png")
 
@@ -236,7 +236,7 @@ tier_amount = sip_tx.groupby("city_tier")["amount_inr"].sum()
 plt.figure(figsize=(8, 8))
 plt.pie(tier_amount.values, labels=tier_amount.index,
         autopct="%1.1f%%", startangle=90)
-plt.title("SIP Amount Split — T30 vs B30")
+plt.title("SIP Amount Split � T30 vs B30")
 save("09_t30_b30_sip_split.png")
 
 # CHART 10: Folio count milestones
@@ -261,10 +261,10 @@ corr = returns[selected].corr()
 plt.figure(figsize=(11, 9))
 sns.heatmap(corr, cmap="coolwarm", center=0, vmin=-1, vmax=1,
             annot=True, fmt=".2f", square=True)
-plt.title("Daily NAV Return Correlation — 10 Selected Funds")
+plt.title("Daily NAV Return Correlation � 10 Selected Funds")
 save("11_nav_return_correlation.png")
 
-# CHART 12: Sector allocation — average per-fund sector weights
+# CHART 12: Sector allocation � average per-fund sector weights
 equity_codes = funds.loc[
     funds["category"].astype(str).str.contains("equity", case=False, na=False),
     "amfi_code"
@@ -288,9 +288,9 @@ trend = aum[aum["fund_house"].isin(house_totals)]
 plt.figure(figsize=(13, 7))
 sns.lineplot(data=trend, x="date", y="aum_lakh_crore",
              hue="fund_house", marker="o")
-plt.title("AUM Trend — Leading Fund Houses")
+plt.title("AUM Trend � Leading Fund Houses")
 plt.xlabel("Date")
-plt.ylabel("AUM (₹ lakh crore)")
+plt.ylabel("AUM (? lakh crore)")
 save("13_leading_fund_house_aum_trend.png")
 
 # CHART 14: Active SIP accounts
@@ -306,7 +306,7 @@ category_sum = cat.groupby("category")["net_inflow_crore"].sum().sort_values()
 plt.figure(figsize=(10, 6))
 category_sum.plot(kind="barh")
 plt.title("Cumulative Net Inflows by Category")
-plt.xlabel("Net inflow (₹ crore)")
+plt.xlabel("Net inflow (? crore)")
 plt.ylabel("Category")
 save("15_category_net_inflows.png")
 
@@ -344,7 +344,7 @@ print("Output folder:", OUT.resolve())
 
 nb = nbf.v4.new_notebook()
 nb.cells.append(nbf.v4.new_markdown_cell(
-    "# Day 4 — Mutual Fund Exploratory Data Analysis\n"
+    "# Day 4 � Mutual Fund Exploratory Data Analysis\n"
     "This notebook explores NAV, AUM, SIP inflows, categories, investor demographics, "
     "geography, folios, return correlations and portfolio sectors.\n\n"
     "**Data source:** cleaned CSV datasets in `data/processed/`.\n\n"
@@ -370,9 +370,10 @@ nb.metadata = {
     }
 }
 
-path = Path("EDA_Analysis.ipynb")
+path = Path("notebooks/EDA_Analysis.ipynb")
 nbf.write(nb, path)
 print("Notebook created:", path.resolve())
 print("Notebook cells:", len(nb.cells))
 print("EDA findings:", len(findings))
 print("Chart code includes 18 visualizations.")
+
