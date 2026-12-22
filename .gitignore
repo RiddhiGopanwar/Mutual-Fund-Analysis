@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+
+# Database files
+*.db
+*.db-wal
+*.db-shm
